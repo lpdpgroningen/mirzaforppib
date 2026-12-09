@@ -230,34 +230,20 @@ footer p { max-width: 62ch; margin-bottom: .85rem; }
   .vision-rings, .mission-motif { width: 5rem; }
 }
 
-.motion-control {
-  background: transparent;
-  border: 0;
-  color: var(--ink);
-  cursor: pointer;
-  font: inherit;
-  font-size: .875rem;
-  padding: .5rem .15rem;
-  text-decoration: underline;
-  text-underline-offset: .25em;
-}
-.motion-control:focus-visible { outline: 3px solid #d35437; outline-offset: 3px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .graphic-motion .poster-spark { animation: graphic-twinkle 4.8s ease-in-out infinite; }
-  .graphic-motion .poster-spark--lower { animation-delay: -2.4s; }
-  .graphic-motion .portrait-frame { animation: graphic-frame 7s ease-in-out infinite; }
-  .graphic-motion .story-art--home span { animation: graphic-arch 5s ease-in-out infinite; transform-origin: bottom; }
-  .graphic-motion .story-art--steps span { animation: graphic-step 5s ease-in-out infinite; transform-origin: bottom; }
-  .graphic-motion .story-art--voices span { animation: graphic-voice 5s ease-in-out infinite; }
-  .graphic-motion .story-art span:nth-child(2) { animation-delay: -.6s; }
-  .graphic-motion .story-art span:nth-child(3) { animation-delay: -1.2s; }
-  .graphic-motion .vision-rings { animation: graphic-arch 6s ease-in-out infinite; transform-origin: bottom; }
-  .graphic-motion .mission-motif { animation: graphic-dots 4.8s linear infinite; }
-  .graphic-motion .pillar-list li::after { animation: graphic-rings 6s ease-in-out infinite; }
-  .graphic-motion .pillar-list li:nth-child(even)::after { animation-delay: -3s; }
-  .graphic-motion.motion-paused :is(.poster-spark, .portrait-frame, .story-art span, .vision-rings, .mission-motif),
-  .graphic-motion.motion-paused .pillar-list li::after { animation-play-state: paused; }
+  .poster-spark { animation: graphic-twinkle 2.4s ease-in-out 2; }
+  .poster-spark--lower { animation-delay: -2.4s; }
+  .portrait-frame { animation: graphic-frame 2.4s ease-in-out 2; }
+  .story-art--home span { animation: graphic-arch 2.4s ease-in-out 2; transform-origin: bottom; }
+  .story-art--steps span { animation: graphic-step 2.4s ease-in-out 2; transform-origin: bottom; }
+  .story-art--voices span { animation: graphic-voice 2.4s ease-in-out 2; }
+  .story-art span:nth-child(2) { animation-delay: -.6s; }
+  .story-art span:nth-child(3) { animation-delay: -1.2s; }
+  .vision-rings { animation: graphic-arch 2.4s ease-in-out 2; transform-origin: bottom; }
+  .mission-motif { animation: graphic-dots 2.4s linear 2; }
+  .pillar-list li::after { animation: graphic-rings 2.4s ease-in-out 2; }
+  .pillar-list li:nth-child(even)::after { animation-delay: -3s; }
 }
 @keyframes graphic-twinkle {
   0%, 100% { opacity: .7; rotate: -10deg; }
@@ -335,23 +321,6 @@ footer p { max-width: 62ch; margin-bottom: .85rem; }
 
 .header-tools { display: flex; align-items: center; gap: .55rem; }
 .poster-wrap { position: relative; display: grid; min-width: 0; }
-.poster-wrap .motion-control:not([hidden]) {
-  position: absolute;
-  right: .65rem;
-  bottom: .65rem;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  padding: 0;
-  border: 1px solid #fff9;
-  border-radius: .45rem;
-  background: #321e22;
-  color: #fff;
-}
-.motion-control .play-icon, .motion-paused .motion-control .pause-icon { display: none; }
-.motion-paused .motion-control .play-icon { display: inline; }
 @media (max-width: 860px) {
   .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .45rem .65rem; }
   .top .brand { white-space: nowrap; gap: .45rem; }
