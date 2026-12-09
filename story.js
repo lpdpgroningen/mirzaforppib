@@ -16,7 +16,7 @@ function showSlide(index, announce = true) {
 
   if (announce) {
     const title = storySlides[activeSlide].querySelector('h3').textContent;
-    storyStatus.textContent = 'Slide ' + (activeSlide + 1) + ' dari ' + storySlides.length + '. ' + title;
+    storyStatus.textContent = siteText("Slide ") + (activeSlide + 1) + siteText(" dari ") + storySlides.length + '. ' + title;
   }
 }
 
@@ -28,13 +28,13 @@ document.querySelector('#story-share').addEventListener('click', async () => {
   const url = new URL('#perkenalan', location.href);
   try {
     await navigator.clipboard.writeText(url.href);
-    storyStatus.textContent = 'Tautan perkenalan disalin.';
+    storyStatus.textContent = siteText("Tautan perkenalan disalin.");
   } catch {
     shareInput.value = url.href;
     document.querySelector('#story-link-wrap').hidden = false;
     shareInput.focus();
     shareInput.select();
-    storyStatus.textContent = 'Salin tautan perkenalan dari kolom di bawah.';
+    storyStatus.textContent = siteText("Salin tautan perkenalan dari kolom di bawah.");
   }
 });
 

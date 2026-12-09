@@ -27,6 +27,6 @@ if (motionToggle) {
 
   motionToggle.addEventListener('click', () => {
     const paused = page.classList.toggle('motion-paused');
-    motionToggle.textContent = paused ? 'Lanjutkan animasi' : 'Jeda animasi';
+    motionToggle.textContent = paused ? siteText("Lanjutkan animasi") : siteText("Jeda animasi");
   });
 }

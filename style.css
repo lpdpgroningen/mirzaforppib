@@ -294,3 +294,11 @@ footer p { max-width: 62ch; margin-bottom: .85rem; }
 .election-details p { margin: .75rem 0 1rem; }
 .election-posters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .75rem; padding-bottom: 1rem; }
 .election-posters img { display: block; width: 100%; height: auto; border-radius: .35rem; }
+
+.language-switch { display: flex; flex-wrap: wrap; gap: .3rem; }
+.language-switch a { display: inline-flex; align-items: center; min-height: 2rem; padding-inline: .4rem; border: 1px solid var(--line); border-radius: .3rem; font-size: .85rem; font-weight: 650; }
+.language-switch a[aria-current="page"] { color: white; border-color: var(--red); background: var(--red); }
+@media (max-width: 860px) {
+  .top { flex-wrap: wrap; column-gap: .85rem; row-gap: .6rem; padding-block: .7rem; }
+  .top > nav { flex-wrap: wrap; }
+}

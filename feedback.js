@@ -9,25 +9,25 @@ const draftNote = document.querySelector('#draft-note');
 const storageKey = 'rumah-bersama-feedback-v1';
 
 const prompts = {
-  visi: 'Bagian mana dari visi yang perlu diperjelas atau dipertegas?',
-  misi: 'Sebutkan nomor misi dan perubahan yang kamu usulkan.',
-  pilar: 'Sebutkan nama pilar dan usulan untuk memperjelas arahnya.',
-  tagline: 'Bagian mana dari tagline yang perlu diperkuat? Kamu juga bisa mengusulkan redaksi.',
-  umum: 'Apa yang perlu diperbaiki dari naskah secara keseluruhan?',
+  visi: siteText("Bagian mana dari visi yang perlu diperjelas atau dipertegas?"),
+  misi: siteText("Sebutkan nomor misi dan perubahan yang kamu usulkan."),
+  pilar: siteText("Sebutkan nama pilar dan usulan untuk memperjelas arahnya."),
+  tagline: siteText("Bagian mana dari tagline yang perlu diperkuat? Kamu juga bisa mengusulkan redaksi."),
+  umum: siteText("Apa yang perlu diperbaiki dari naskah secara keseluruhan?"),
 };
 
 function updateFields() {
-  hint.textContent = prompts[topic.value] ?? 'Ceritakan perubahan yang ingin kamu lihat dan, jika ada, contoh konkretnya.';
+  hint.textContent = prompts[topic.value] ?? siteText("Ceritakan perubahan yang ingin kamu lihat dan, jika ada, contoh konkretnya.");
   count.textContent = suggestion.value.length + ' / ' + suggestion.maxLength;
   suggestion.setCustomValidity(
     suggestion.value.length && suggestion.value.trim().length < suggestion.minLength
-      ? 'Tulis sedikitnya 10 karakter selain spasi.'
+      ? siteText("Tulis sedikitnya 10 karakter selain spasi.")
       : ''
   );
 }
 
 function reportStorageUnavailable() {
-  draftNote.textContent = 'Penyimpanan draf tidak tersedia di perangkat ini. Kamu masih bisa membuka WhatsApp.';
+  draftNote.textContent = siteText("Penyimpanan draf tidak tersedia di perangkat ini. Kamu masih bisa membuka WhatsApp.");
 }
 
 try {
@@ -59,8 +59,8 @@ form.addEventListener('submit', (event) => {
   updateFields();
   if (!form.reportValidity()) return;
   const message = [
-    'Halo Mirza, saya ingin memberi masukan tentang bagaimana PPI Belanda bisa menjadi lebih baik.',
-    ...(topic.value ? ['Topik: ' + topic.selectedOptions[0].textContent] : []),
+    siteText("Halo Mirza, saya ingin memberi masukan tentang bagaimana PPI Belanda bisa menjadi lebih baik."),
+    ...(topic.value ? [siteText("Topik: ") + topic.selectedOptions[0].textContent] : []),
     '',
     suggestion.value.trim(),
   ].join('\n');
