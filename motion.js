@@ -10,3 +10,23 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   document.querySelectorAll('.candidate-intro, .cv, .vision blockquote, .mission li, .pillar-list li, #feedback-form')
     .forEach((element) => observer.observe(element));
 }
+
+const motionToggle = document.querySelector('#graphic-motion-toggle');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+if (motionToggle) {
+  const page = document.documentElement;
+  page.classList.add('graphic-motion');
+
+  function updateMotionControl() {
+    motionToggle.hidden = reducedMotion.matches;
+  }
+
+  updateMotionControl();
+  reducedMotion.addEventListener('change', updateMotionControl);
+
+  motionToggle.addEventListener('click', () => {
+    const paused = page.classList.toggle('motion-paused');
+    motionToggle.textContent = paused ? 'Lanjutkan animasi' : 'Jeda animasi';
+  });
+}

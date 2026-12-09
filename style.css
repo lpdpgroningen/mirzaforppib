@@ -221,3 +221,60 @@ footer p { max-width: 62ch; margin-bottom: .85rem; }
   .story-art { display: grid; grid-row: 1; width: 6rem; }
   .vision-rings, .mission-motif { width: 5rem; }
 }
+
+.motion-control {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: .875rem;
+  padding: .5rem .15rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.motion-control:focus-visible { outline: 3px solid #d35437; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .graphic-motion .poster-spark { animation: graphic-twinkle 4.8s ease-in-out infinite; }
+  .graphic-motion .poster-spark--lower { animation-delay: -2.4s; }
+  .graphic-motion .portrait-frame { animation: graphic-frame 7s ease-in-out infinite; }
+  .graphic-motion .story-art--home span { animation: graphic-arch 5s ease-in-out infinite; transform-origin: bottom; }
+  .graphic-motion .story-art--steps span { animation: graphic-step 5s ease-in-out infinite; transform-origin: bottom; }
+  .graphic-motion .story-art--voices span { animation: graphic-voice 5s ease-in-out infinite; }
+  .graphic-motion .story-art span:nth-child(2) { animation-delay: -.6s; }
+  .graphic-motion .story-art span:nth-child(3) { animation-delay: -1.2s; }
+  .graphic-motion .vision-rings { animation: graphic-arch 6s ease-in-out infinite; transform-origin: bottom; }
+  .graphic-motion .mission-motif { animation: graphic-dots 4.8s linear infinite; }
+  .graphic-motion .pillar-list li::after { animation: graphic-rings 6s ease-in-out infinite; }
+  .graphic-motion .pillar-list li:nth-child(even)::after { animation-delay: -3s; }
+  .graphic-motion.motion-paused :is(.poster-spark, .portrait-frame, .story-art span, .vision-rings, .mission-motif),
+  .graphic-motion.motion-paused .pillar-list li::after { animation-play-state: paused; }
+}
+@keyframes graphic-twinkle {
+  0%, 100% { opacity: .7; rotate: -10deg; }
+  50% { opacity: 1; rotate: 18deg; }
+}
+@keyframes graphic-frame {
+  0%, 100% { background-color: #f5dfce; box-shadow: 0 0 0 0 #d76b5266; }
+  50% { background-color: #efc7b2; box-shadow: 0 0 0 .45rem #d76b521a; }
+}
+@keyframes graphic-arch {
+  0%, 100% { scale: 1 1; opacity: .86; }
+  50% { scale: 1.06 .91; opacity: 1; }
+}
+@keyframes graphic-step {
+  0%, 100% { scale: 1 .86; }
+  50% { scale: 1 1; }
+}
+@keyframes graphic-voice {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7%; }
+}
+@keyframes graphic-dots {
+  to { background-position: 14px 0; }
+}
+@keyframes graphic-rings {
+  0%, 100% { scale: .94; opacity: .65; }
+  50% { scale: 1.2; opacity: 1; }
+}
