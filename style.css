@@ -113,3 +113,51 @@ footer p { max-width: 62ch; margin-bottom: .85rem; }
   .candidate-intro, .cv-list li { grid-template-columns: 1fr; }
   .candidate-photo { max-width: 150px; }
 }
+
+.icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: middle; }
+.top nav { gap: clamp(.55rem, 2vw, 1.4rem); }
+.top nav a, #feedback-form button {
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+}
+.top nav .icon { color: var(--red); }
+.pillar-list li { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; }
+.pillar-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: .65rem;
+  background: #f5e8df;
+  color: var(--red);
+}
+.pillar-icon .icon { width: 1.5rem; height: 1.5rem; }
+@media (max-width: 680px) {
+  .poster { min-height: 270px; }
+  .pillar-list { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .intro > * { animation: settle-in .7s both cubic-bezier(.2,.7,.25,1); }
+  .intro .tagline { animation-delay: .11s; }
+  .intro .hero-actions { animation-delay: .2s; }
+  .poster .arch { animation: arch-in .92s both cubic-bezier(.2,.7,.25,1); }
+  .poster .arch:nth-child(2) { animation-delay: .08s; }
+  .poster .arch:nth-child(3) { animation-delay: .16s; }
+  .poster .arch:nth-child(4) { animation-delay: .24s; }
+  .poster .sun { animation: settle-in 1s .14s both; }
+  .motion-entered { animation: settle-in .68s both cubic-bezier(.2,.7,.25,1); }
+  .pillar-icon, .button, .top nav .icon { transition: transform .22s ease, background-color .22s ease; }
+  .top nav a:is(:hover, :focus-visible) .icon { transform: translateY(-2px); }
+  .pillar-list li:hover .pillar-icon { transform: translateY(-4px) rotate(-5deg); }
+  .button:is(:hover, :focus-visible) { transform: translateY(-2px); }
+}
+@keyframes settle-in {
+  from { opacity: .7; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes arch-in {
+  from { opacity: .65; translate: 0 30px; }
+  to { opacity: 1; translate: 0 0; }
+}
