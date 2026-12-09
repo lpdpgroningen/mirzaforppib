@@ -24,6 +24,7 @@
     const buttons = group.querySelectorAll('[data-theme-choice]');
 
     function updateButtons() {
+      group.dataset.choice = choice;
       for (const button of buttons) {
         button.setAttribute('aria-pressed', String(button.dataset.themeChoice === choice));
       }
@@ -34,6 +35,8 @@
         choice = button.dataset.themeChoice;
         applyTheme();
         updateButtons();
+        group.open = false;
+        group.querySelector('summary').focus();
         try {
           localStorage.setItem(key, choice);
         } catch {
