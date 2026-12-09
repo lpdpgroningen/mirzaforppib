@@ -326,7 +326,9 @@ footer p { max-width: 62ch; margin-bottom: .85rem; }
   --icon-panel: #50323b;
   --icon-ink: #ffd2be;
 }
-.theme-control:not([hidden]) { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; }
-.theme-control select { background: var(--field); color: var(--ink); border: 1px solid var(--control-line); border-radius: .3rem; padding: .3rem; font: inherit; }
-.theme-control select:focus-visible { outline: 3px solid #d35437; outline-offset: 3px; }
 .story-link input { background: var(--field); color: var(--ink); border: 1px solid var(--control-line); }
+
+.theme-control:not([hidden]) { display: inline-flex; gap: .2rem; }
+.theme-control button { display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; padding: 0; border: 1px solid var(--line); border-radius: .35rem; background: var(--field); color: var(--ink); cursor: pointer; font: inherit; }
+.theme-control button[aria-pressed="true"] { border-color: var(--accent-fill); background: var(--accent-fill); color: white; }
+.theme-control button:focus-visible { outline: 3px solid #d35437; outline-offset: 3px; }
