@@ -362,3 +362,7 @@ footer p { max-width: 62ch; margin-bottom: .85rem; }
   .top .section-nav a { min-height: 2.85rem; border-radius: .35rem; }
   .top .section-nav a:focus-visible { outline-offset: -3px; }
 }
+
+.profile-links a { display: inline-grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; background: var(--field); color: var(--red); border: 1px solid var(--line); border-radius: .45rem; }
+.profile-links a:hover { border-color: var(--red); background: var(--panel); }
+.profile-links .icon { width: 1.35rem; height: 1.35rem; }
