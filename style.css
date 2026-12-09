@@ -278,3 +278,19 @@ footer p { max-width: 62ch; margin-bottom: .85rem; }
   0%, 100% { scale: .94; opacity: .65; }
   50% { scale: 1.2; opacity: 1; }
 }
+
+.election-link { margin-top: 1rem; font-size: .9rem; }
+.election-link a, .election a { text-underline-offset: .2em; }
+.election { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.election > p { margin-top: .85rem; }
+.election-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: .85rem; margin-block: 1.4rem; }
+.election-grid > div { background: #f5e8df; border: 1px solid var(--line); border-radius: .55rem; padding: 1rem; }
+.election h3 { margin: 0 0 .65rem; }
+.election dl, .election ol { margin: 0; }
+.election dt { font-weight: 700; margin-top: .55rem; }
+.election dd { margin: .15rem 0 0; }
+.election-details { border-top: 1px solid var(--line); }
+.election-details summary { padding-block: .9rem; cursor: pointer; font-weight: 700; }
+.election-details p { margin: .75rem 0 1rem; }
+.election-posters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .75rem; padding-bottom: 1rem; }
+.election-posters img { display: block; width: 100%; height: auto; border-radius: .35rem; }
