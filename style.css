@@ -191,3 +191,5 @@ footer p { max-width: 62ch; margin-bottom: .85rem; }
 @media (prefers-reduced-motion: no-preference) {
   .story-deck.is-interactive .story-slide:not([hidden]) { animation: settle-in .35s ease-out both; }
 }
+
+.candidate-photo, .story-portrait { object-position: 35% center; }
