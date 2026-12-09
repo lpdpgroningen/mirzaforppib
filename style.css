@@ -175,8 +175,8 @@ footer p { max-width: 62ch; margin-bottom: .85rem; }
 .story-art span:nth-child(2) { width: 48%; border-color: #d76b52; }
 .story-art span:nth-child(3) { width: 28%; border-color: #ffd5aa; }
 .story-controls { margin-top: .9rem; }
-.story-topics, .story-actions, .story-steps { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
-.story-actions { justify-content: space-between; margin-top: .65rem; }
+.story-topics, .story-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.story-actions { margin-top: .65rem; }
 .story-controls button { border: 1px solid #93796f; background: var(--paper); color: var(--ink); padding: .6rem .8rem; border-radius: .35rem; font: inherit; cursor: pointer; }
 .story-controls button[aria-current="true"] { background: var(--red); border-color: var(--red); color: white; }
 .story-controls button:focus-visible { outline: 3px solid #d35437; outline-offset: 3px; }
